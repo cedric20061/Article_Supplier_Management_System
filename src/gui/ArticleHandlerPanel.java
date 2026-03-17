@@ -146,6 +146,28 @@ public class ArticleHandlerPanel extends JPanel {
                     "Actions"
             });
         }
+
+        
+        table.setRowHeight(35);
+        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
+
+        this.add(scrollPane);
+
+        table.getColumn("Actions").setCellRenderer(new ButtonRenderer());
+        table.getColumn("Actions").setCellEditor(new ButtonEditor(new JCheckBox(), table));
+
+        table.getColumn("Actions").setPreferredWidth(250);
+        table.getColumn("Reference").setPreferredWidth(100);
+        table.getColumn("Designation").setPreferredWidth(250);
+        table.getColumn("Upet").setPreferredWidth(50);
+        table.getColumn("Qtystock").setPreferredWidth(50);
+        table.getColumn("Fournisseur").setPreferredWidth(200);
+        table.getColumn("FournisseurID").setPreferredWidth(50);
+
     }
 
     // -------------------------
@@ -178,6 +200,7 @@ public class ArticleHandlerPanel extends JPanel {
                         art.getDesignation(),
                         art.getUpet(),
                         art.getQtystock(),
+                        art.getSupplierId(),
                         art.getSupplierName(),
                         "Actions"
                 });
